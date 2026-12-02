@@ -94,11 +94,38 @@ Do not assume specific sample rows or query results without verifying them.
 Label examples that change data or create objects, and do not execute them
 against a database without permission.
 
-For HTML-enabled Anki notes, put examples in the displayed answer field or
-`Back Extra`, not in the question. Use a left-aligned monospaced `<pre>` block.
+When related cards can use the same short SQL block, reuse it on their answer
+sides. Look for an existing example in the target deck before writing a new one.
+Keep table names, columns, and sample values consistent across the cards.
+Use each card to test one concept and explain only the part that answers its
+prompt. Write each card so that it makes sense in any review order. If the full
+block adds unrelated detail, show only the relevant part and state any setup
+that it needs.
+
+For example, the `dbo.Employee` definition on card `Kn+IX_{=Ws` also appears
+on cards about `ROW START`, `ROW END`, and `PERIOD FOR SYSTEM_TIME`. Each
+card explains one clause without asking the learner to recall the other cards.
+
+If a card asks the learner to explain a query, clause, or result, show the
+shortest complete query that demonstrates the concept on the question side.
+Include any sample rows needed to determine the answer. If the card asks the
+learner to recall syntax, show the completed query on the answer side instead.
+For a cloze card, hide the syntax being tested.
+
+For HTML-enabled Anki notes, put examples that are not needed to answer the
+question in the displayed answer field or `Back Extra`. Use a left-aligned
+monospaced `<pre>` block on either side.
 Escape SQL as HTML and encode line breaks as `&#10;` before CSV quoting.
 Keep existing note structure, questions, sources, and card counts unchanged
 unless the user requests changes.
+
+For HTML-enabled Anki notes, wrap both the question field and the displayed
+answer field in an inline left-alignment container such as
+`<div style="text-align: left;">...</div>`. This prevents centered text on
+mobile Anki clients and makes questions, answers, explanations, and source
+links easier to scan. Keep SQL examples left-aligned inside their `<pre>` block.
+When updating an existing deck, apply this wrapper to every question and
+answer field unless the note format cannot render HTML.
 
 For example, use the AdventureWorks `Production.Product` table for `TOP`:
 
