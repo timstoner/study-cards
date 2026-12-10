@@ -1,0 +1,32 @@
+Implement data security and compliance with SQL
+https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/2-design-implement-data-encryption?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/3-design-implement-dynamic-data-masking?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/4-design-implement-row-level-security?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/5-design-implement-object-level-permissions?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/6-implement-auditing?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/7-secure-model-endpoints?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-data-security-compliance/8-secure-graphql-rest-mcp-endpoints?pivots=text
+
+Optimize database performance
+https://learn.microsoft.com/en-us/training/modules/optimize-database-performance/02-recommend-database-configurations?pivots=text
+https://learn.microsoft.com/en-us/training/modules/optimize-database-performance/03-preserve-data-integrity-isolation-levels?pivots=text
+https://learn.microsoft.com/en-us/training/modules/optimize-database-performance/04-evaluate-query-performance?pivots=text
+https://learn.microsoft.com/en-us/training/modules/optimize-database-performance/05-monitor-tune-queries-query-store?pivots=text
+https://learn.microsoft.com/en-us/training/modules/optimize-database-performance/06-identify-resolve-blocking-deadlocks?pivots=text
+
+Implement CI/CD by using SQL database projects
+https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/02-create-build-validate-sql-database-projects?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/03-configure-source-control-manage-reference-data?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/04-manage-branching-pull-requests-conflict-resolution?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/05-detect-resolve-schema-drift?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/06-implement-cicd-pipelines?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/07-design-implement-testing-strategy?pivots=text
+
+Integrate SQL solutions with Azure services
+https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/2-create-configuration-files-data-api-builder?pivots=text
+https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/3-define-entities-rest-graphql?pivots=text
+https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/4-expose-database-objects-stored-procedures-views?pivots=text
+https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/5-deploy-data-api-builder-azure-services?pivots=text
+https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/6-recommend-azure-monitor-configurations?pivots=text
+https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/7-handle-changes-event-driven-patterns?pivots=text
+
