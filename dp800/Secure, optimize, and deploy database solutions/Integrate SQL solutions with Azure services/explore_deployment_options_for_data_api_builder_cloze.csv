@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 explore_deployment_options_for_data_api_builder
+#columns:guid,Text,Back Extra
+"hS88k*LhI!","<div style=""text-align: left;"">App Service can resolve a secret at runtime through an {{c1::Azure Key Vault reference}}.</div>","<div style=""text-align: left;"">App Service can resolve a secret at runtime through an Azure Key Vault reference.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/5-deploy-data-api-builder-azure-services?pivots=text"">Review source</a></div>"
+"wyRtNjtk9M","<div style=""text-align: left;"">Build and push the DAB image before updating the hosting platform's {{c1::image reference}}.</div>","<div style=""text-align: left;"">Build and push the DAB image before updating the hosting platform's image reference.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/5-deploy-data-api-builder-azure-services?pivots=text"">Review source</a></div>"
+"rx8D0dAr=B","<div style=""text-align: left;"">Use deployment pipeline {{c1::secrets}} rather than committing actual connection credentials.</div>","<div style=""text-align: left;"">Use deployment pipeline secrets rather than committing actual connection credentials.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/5-deploy-data-api-builder-azure-services?pivots=text"">Review source</a></div>"
+"veF:s5#j2O","<div style=""text-align: left;"">Static Web Apps DAB database entity configuration uses {{c1::staticwebapps.database.config.json}}.</div>","<div style=""text-align: left;"">Static Web Apps DAB database entity configuration uses staticwebapps.database.config.json.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/5-deploy-data-api-builder-azure-services?pivots=text"">Review source</a></div>"

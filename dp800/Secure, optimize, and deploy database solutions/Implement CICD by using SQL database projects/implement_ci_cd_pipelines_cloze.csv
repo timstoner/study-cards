@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 implement_ci_cd_pipelines
+#columns:guid,Text,Back Extra
+"B4Iw`#8ht3","<div style=""text-align: left;"">GitHub Actions workflow definitions use {{c1::YAML}}.</div>","<div style=""text-align: left;"">GitHub Actions workflow definitions use YAML.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/06-implement-cicd-pipelines?pivots=text"">Review source</a></div>"
+"b8*#oI)P:U","<div style=""text-align: left;"">GitHub Actions expressions access stored secrets through the {{c1::secrets}} context.</div>","<div style=""text-align: left;"">GitHub Actions expressions access stored secrets through the secrets context.<br>Never place the secret value directly in workflow source.<br><pre style=""text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; font-family: monospace;"">${{ secrets.SECRET_NAME }}</pre><br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/06-implement-cicd-pipelines?pivots=text"">Review source</a></div>"
+"EH=W;ipQ/I","<div style=""text-align: left;"">An environment protection {{c1::wait timer}} delays the deployment job before it proceeds.</div>","<div style=""text-align: left;"">An environment protection wait timer delays the deployment job before it proceeds.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/06-implement-cicd-pipelines?pivots=text"">Review source</a></div>"
+"e#7w6R.J!b","<div style=""text-align: left;"">The {{c1::CODEOWNERS}} file identifies reviewers responsible for matching repository paths.</div>","<div style=""text-align: left;"">The CODEOWNERS file identifies reviewers responsible for matching repository paths.<br>Enforcement requires the corresponding branch or ruleset configuration.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/06-implement-cicd-pipelines?pivots=text"">Review source</a></div>"

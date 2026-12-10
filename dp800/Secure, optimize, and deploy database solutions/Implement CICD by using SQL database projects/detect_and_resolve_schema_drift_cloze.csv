@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 detect_and_resolve_schema_drift
+#columns:guid,Text,Back Extra
+"o+ZLwkrS~4","<div style=""text-align: left;"">SqlPackage's DropObjectsNotInSource publish property defaults to {{c1::False}}.</div>","<div style=""text-align: left;"">SqlPackage's DropObjectsNotInSource publish property defaults to False.<br>Separate drop settings and modeled changes still require review.<br><a href=""https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage-publish?view=sql-server-ver17"">Review source</a></div>"
+"lU9<R0[3$e","<div style=""text-align: left;"">Use SqlPackage {{c1::/Action:DeployReport}} to inspect planned CREATE, ALTER, and DROP operations as XML.</div>","<div style=""text-align: left;"">Use SqlPackage /Action:DeployReport to inspect planned CREATE, ALTER, and DROP operations as XML.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/05-detect-resolve-schema-drift?pivots=text"">Review source</a></div>"
+"sA.$w=79SM","<div style=""text-align: left;"">Archive the generated deployment {{c1::script}} as a pipeline artifact for review before production execution.</div>","<div style=""text-align: left;"">Archive the generated deployment script as a pipeline artifact for review before production execution.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/05-detect-resolve-schema-drift?pivots=text"">Review source</a></div>"
+"QnIf@VsM`r","<div style=""text-align: left;"">DacpacVerify can help confirm schema preservation when converting a SQL project to {{c1::SDK-style}}.</div>","<div style=""text-align: left;"">DacpacVerify can help confirm schema preservation when converting a SQL project to SDK-style.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/05-detect-resolve-schema-drift?pivots=text"">Review source</a></div>"

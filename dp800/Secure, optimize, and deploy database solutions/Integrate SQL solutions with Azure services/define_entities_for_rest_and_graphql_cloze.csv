@@ -1,0 +1,11 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 define_entities_for_rest_and_graphql
+#columns:guid,Text,Back Extra
+"Op=myVJNq6","<div style=""text-align: left;"">DAB GraphQL clients use the {{c1::filter}} argument with typed input objects to restrict results.</div>","<div style=""text-align: left;"">DAB GraphQL clients use the filter argument with typed input objects to restrict results.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/3-define-entities-rest-graphql?pivots=text"">Review source</a></div>"
+"b17OgV??*g","<div style=""text-align: left;"">GraphQL uses {{c1::first}} to limit the number of returned items in a page.</div>","<div style=""text-align: left;"">GraphQL uses first to limit the number of returned items in a page.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/3-define-entities-rest-graphql?pivots=text"">Review source</a></div>"
+"C&eOA:_j:s","<div style=""text-align: left;"">DAB string filters support {{c1::contains}} for substring matching.</div>","<div style=""text-align: left;"">DAB string filters support contains for substring matching.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/3-define-entities-rest-graphql?pivots=text"">Review source</a></div>"
+"q59W1XyK9:","<div style=""text-align: left;"">When a DAB field has an alias, clients use the {{c1::alias}} rather than its database column name.</div>","<div style=""text-align: left;"">When a DAB field has an alias, clients use the alias rather than its database column name.<br><a href=""https://learn.microsoft.com/en-us/training/modules/integrate-sql-solutions-azure-services/3-define-entities-rest-graphql?pivots=text"">Review source</a></div>"
+"n}=PRXu4pm","<div style=""text-align: left;"">DAB's graphql.type settings can customize {{c1::singular and plural names}}.</div>","<div style=""text-align: left;"">DAB's graphql.type settings can customize singular and plural names.<br><a href=""https://learn.microsoft.com/en-us/azure/data-api-builder/configuration/entities"">Review source</a></div>"

@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 design_and_implement_a_testing_strategy
+#columns:guid,Text,Back Extra
+"PkCVj5/)a#","<div style=""text-align: left;"">SSDT database unit tests execute T-SQL against a {{c1::live database}}.</div>","<div style=""text-align: left;"">SSDT database unit tests execute T-SQL against a live database.<br>Unit testing does not imply the database is mocked.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/07-design-implement-testing-strategy?pivots=text"">Review source</a></div>"
+"oSs7j2W1]]","<div style=""text-align: left;"">The SSDT {{c1::ExpectedSqlException}} attribute asserts an expected SQL exception in a negative test.</div>","<div style=""text-align: left;"">The SSDT ExpectedSqlException attribute asserts an expected SQL exception in a negative test.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/07-design-implement-testing-strategy?pivots=text"">Review source</a></div>"
+"xyLxhRIM+5","<div style=""text-align: left;"">Deploy the current SQL project before testing so the test schema matches {{c1::the source being tested}}.</div>","<div style=""text-align: left;"">Deploy the current SQL project before testing so the test schema matches the source being tested.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/07-design-implement-testing-strategy?pivots=text"">Review source</a></div>"
+"AQLqJ{_s;_","<div style=""text-align: left;"">Keep database test connection strings in external {{c1::configuration}}.</div>","<div style=""text-align: left;"">Keep database test connection strings in external configuration.<br>Local and CI environments can then select different test databases.<br><a href=""https://learn.microsoft.com/en-us/training/modules/implement-cicd-sql-database-projects/07-design-implement-testing-strategy?pivots=text"">Review source</a></div>"
