@@ -1,0 +1,34 @@
+Design and implement database objects with SQL
+https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/2-understanding-platform-choices?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/3-design-implement-tables?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/4-design-implement-indexes?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/5-specialized-table-types?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/6-design-implement-constraints?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/7-design-implement-json?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-database-objects/8-design-implement-partitioning?pivots=text
+
+Implement programmability objects with SQL
+https://learn.microsoft.com/en-us/training/modules/implement-programmability-objects/2-create-views?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-programmability-objects/3-create-stored-procedures?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-programmability-objects/4-create-scalar-functions?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-programmability-objects/5-create-table-valued-functions?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-programmability-objects/6-create-triggers?pivots=text
+https://learn.microsoft.com/en-us/training/modules/implement-programmability-objects/7-choosing-when-to-use-each-programmability-object?pivots=text
+
+Write advanced T-SQL code
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/2-common-table-expressions?pivots=text
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/3-window-functions?pivots=text
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/4-json-functions?pivots=text
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/5-regular-expressions?pivots=text
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/6-fuzzy-string-matching?pivots=text
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/7-graph-queries?pivots=text
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/8-correlated-queries?pivots=text
+https://learn.microsoft.com/en-us/training/modules/write-advanced-sql-code/9-error-handling?pivots=text
+
+Implement SQL solutions by using AI-assisted tools
+https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/2-describe-ai-assisted-development-tools?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/3-interpret-security-impact?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/4-enable-github-copilot-fabric-copilot?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/5-configure-model-mcp-tool-options?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/6-create-configure-copilot-instruction-files?pivots=text
+https://learn.microsoft.com/en-us/training/modules/design-implement-sql-solutions-ai-assisted-tools/7-connect-mcp-server-endpoints?pivots=text
