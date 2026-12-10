@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 augment_prompts_with_database_context
+#columns:guid,Text,Back Extra
+"irE!BmJ4&u","<div style=""text-align: left;"">Grounding means constraining the answer to {{c1::the supplied source evidence}}.</div>","<div style=""text-align: left;"">Grounding means constraining the answer to the supplied source evidence.<br>Clear instructions help but do not replace validation.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/4-augment-prompts-database-context?pivots=text"">Review source</a></div>"
+"mEz[po%,{A","<div style=""text-align: left;"">For factual RAG, sampling controls are not {{c1::an accuracy guarantee}}.</div>","<div style=""text-align: left;"">For factual RAG, sampling controls are not an accuracy guarantee.<br>Retrieval quality and answer checks remain necessary.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/4-augment-prompts-database-context?pivots=text"">Review source</a></div>"
+"d-$re*I6#(","<div style=""text-align: left;"">The chat payload's messages field is {{c1::a JSON array}}.</div>","<div style=""text-align: left;"">The chat payload's messages field is a JSON array.<br>Each element describes a role and message content.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/4-augment-prompts-database-context?pivots=text"">Review source</a></div>"
+"Aqgjv!B10]","<div style=""text-align: left;"">An output-length instruction does not replace {{c1::the API's token limit}}.</div>","<div style=""text-align: left;"">An output-length instruction does not replace the API's token limit.<br>Use parameters supported by the chosen model.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/4-augment-prompts-database-context?pivots=text"">Review source</a></div>"

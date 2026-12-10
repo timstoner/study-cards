@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 identify_rag_use_cases_and_architecture
+#columns:guid,Text,Back Extra
+"nEdaOPY.O&","<div style=""text-align: left;"">RAG uses the database as {{c1::a source of grounding evidence}}.</div>","<div style=""text-align: left;"">RAG uses the database as a source of grounding evidence.<br>The model receives selected context relevant to the request.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/2-identify-rag-use-cases-architecture?pivots=text"">Review source</a></div>"
+"K~T-z.+4}@","<div style=""text-align: left;"">RAG orchestration coordinates retrieval, augmentation, and {{c1::generation}}.</div>","<div style=""text-align: left;"">RAG orchestration coordinates retrieval, augmentation, and generation.<br>Each step can fail independently.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/2-identify-rag-use-cases-architecture?pivots=text"">Review source</a></div>"
+"z{4LNW$NJ(","<div style=""text-align: left;"">Retrieving current records does not require {{c1::retraining the model}} for each data update.</div>","<div style=""text-align: left;"">Retrieving current records does not require retraining the model for each data update.<br>Stored embeddings can still need refresh.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/2-identify-rag-use-cases-architecture?pivots=text"">Review source</a></div>"
+"xJU]O(V,Hk","<div style=""text-align: left;"">The privacy benefit of selective RAG context is {{c1::data minimization}}.</div>","<div style=""text-align: left;"">The privacy benefit of selective RAG context is data minimization.<br>Selected context still leaves SQL when sent to a remote endpoint.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/2-identify-rag-use-cases-architecture?pivots=text"">Review source</a></div>"

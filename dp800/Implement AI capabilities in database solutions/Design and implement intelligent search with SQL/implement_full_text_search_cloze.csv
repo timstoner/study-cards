@@ -1,0 +1,11 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 implement_full_text_search
+#columns:guid,Text,Back Extra
+"K=,;{Fc&m!","<div style=""text-align: left;"">Full-text word breakers and stemmers are {{c1::language-specific}}.</div>","<div style=""text-align: left;"">Full-text word breakers and stemmers are language-specific.<br>The chosen language affects tokenization and inflectional behavior.<br><a href=""https://learn.microsoft.com/en-us/sql/relational-databases/search/full-text-search?view=sql-server-ver17"">Review source</a></div>"
+"p0RC(_+AR%","<div style=""text-align: left;"">CONTAINS and FREETEXT predicates do not return {{c1::relevance rank columns}}.</div>","<div style=""text-align: left;"">CONTAINS and FREETEXT predicates do not return relevance rank columns.<br>Use CONTAINSTABLE or FREETEXTTABLE when scores are required.<br><a href=""https://learn.microsoft.com/en-us/sql/relational-databases/search/limit-search-results-with-rank?view=sql-server-ver17"">Review source</a></div>"
+"jnIKXwo!E","<div style=""text-align: left;"">The full-text option STOPLIST = OFF disables {{c1::stoplist filtering}}.</div>","<div style=""text-align: left;"">The full-text option STOPLIST = OFF disables stoplist filtering.<br>Review noise and domain terms before choosing it.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql?view=sql-server-ver17"">Review source</a></div>"
+"KP;1*:[c/C","<div style=""text-align: left;"">A full-text catalog referenced during index creation must {{c1::already exist}}.</div>","<div style=""text-align: left;"">A full-text catalog referenced during index creation must already exist.<br>If none is specified, SQL needs a default catalog.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql?view=sql-server-ver17"">Review source</a></div>"
+"DmE3B(!jG","<div style=""text-align: left;"">CREATE FULLTEXT INDEX must run outside {{c1::an explicit user transaction}}.</div>","<div style=""text-align: left;"">CREATE FULLTEXT INDEX must run outside an explicit user transaction.<br>The statement runs in its own implicit transaction.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/statements/create-fulltext-index-transact-sql?view=sql-server-ver17"">Review source</a></div>"

@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 prepare_retrieval_context_for_augmentation
+#columns:guid,Text,Back Extra
+"Jh=R]k<d91","<div style=""text-align: left;"">FOR JSON normally represents multiple returned objects as {{c1::an array}}.</div>","<div style=""text-align: left;"">FOR JSON normally represents multiple returned objects as an array.<br>Do not remove the wrapper unless one object is guaranteed.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/3-prepare-retrieval-context-augmentation?pivots=text"">Review source</a></div>"
+"QxMg~a7;@f","<div style=""text-align: left;"">Without INCLUDE_NULL_VALUES, SQL NULL properties are normally {{c1::omitted}}.</div>","<div style=""text-align: left;"">Without INCLUDE_NULL_VALUES, SQL NULL properties are normally omitted.<br>Choose omission or explicit nulls according to context meaning.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/3-prepare-retrieval-context-augmentation?pivots=text"">Review source</a></div>"
+"RcuR+4{|]c","<div style=""text-align: left;"">RAG context joins preserve {{c1::relationships between retrieved facts}}.</div>","<div style=""text-align: left;"">RAG context joins preserve relationships between retrieved facts.<br>Use a clear JSON shape rather than an unexplained data dump.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/3-prepare-retrieval-context-augmentation?pivots=text"">Review source</a></div>"
+"ri8_$yvPa[","<div style=""text-align: left;"">Focused retrieval context reduces {{c1::input token usage}}.</div>","<div style=""text-align: left;"">Focused retrieval context reduces input token usage.<br>It also leaves more of the model's context window available.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-rag-with-sql/3-prepare-retrieval-context-augmentation?pivots=text"">Review source</a></div>"

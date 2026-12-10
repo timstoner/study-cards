@@ -1,0 +1,10 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 understand_and_evaluate_models_for_sql_database_workloads
+#columns:guid,Text,Back Extra
+"Ie`-7@V5oa","<div style=""text-align: left;"">A model's supported input types are its {{c1::modalities}}.</div>","<div style=""text-align: left;"">A model's supported input types are its modalities.<br>Text-only models cannot directly interpret every image input.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-models-embeddings-with-sql/02-understand-evaluate-models-sql-database-workloads?pivots=text"">Review source</a></div>"
+"IsK/)bf<Lp","<div style=""text-align: left;"">For SQL AI integration, model selection must match {{c1::the actual application workload}}.</div>","<div style=""text-align: left;"">For SQL AI integration, model selection must match the actual application workload.<br>There is no universally best model for every database task.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-models-embeddings-with-sql/02-understand-evaluate-models-sql-database-workloads?pivots=text"">Review source</a></div>"
+"ouc$/Bi1#<","<div style=""text-align: left;"">Model providers commonly price requests by {{c1::tokens processed}}.</div>","<div style=""text-align: left;"">Model providers commonly price requests by tokens processed.<br>Input and output pricing can differ.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-models-embeddings-with-sql/02-understand-evaluate-models-sql-database-workloads?pivots=text"">Review source</a></div>"
+"Ou&Bs==P=&","<div style=""text-align: left;"">For SQL workflows, {{c1::structured output}} makes responses easier to parse programmatically.</div>","<div style=""text-align: left;"">For SQL workflows, structured output makes responses easier to parse programmatically.<br>The application still needs to validate the output.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-models-embeddings-with-sql/02-understand-evaluate-models-sql-database-workloads?pivots=text"">Review source</a></div>"

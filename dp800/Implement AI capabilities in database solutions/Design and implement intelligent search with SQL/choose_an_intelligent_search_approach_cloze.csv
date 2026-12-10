@@ -1,0 +1,9 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 choose_an_intelligent_search_approach
+#columns:guid,Text,Back Extra
+"xRw9G#NZ9~","<div style=""text-align: left;"">Search for an unfamiliar concept usually benefits from {{c1::semantic retrieval}}.</div>","<div style=""text-align: left;"">Search for an unfamiliar concept usually benefits from semantic retrieval.<br>Users can describe a need without naming the item.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-intelligent-search-with-sql/02-choose-intelligent-search-approach?pivots=text"">Review source</a></div>"
+"GG8,N&o;D_","<div style=""text-align: left;"">Search design must balance relevance with {{c1::latency and resource cost}}.</div>","<div style=""text-align: left;"">Search design must balance relevance with latency and resource cost.<br>The best balance depends on the application.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-intelligent-search-with-sql/02-choose-intelligent-search-approach?pivots=text"">Review source</a></div>"
+"vs$jHx|xF>","<div style=""text-align: left;"">When search intent varies between keywords and descriptions, {{c1::hybrid retrieval}} covers both signals.</div>","<div style=""text-align: left;"">When search intent varies between keywords and descriptions, hybrid retrieval covers both signals.<br>Evaluate its gains against the added work.<br><a href=""https://learn.microsoft.com/en-us/training/modules/design-implement-intelligent-search-with-sql/02-choose-intelligent-search-approach?pivots=text"">Review source</a></div>"

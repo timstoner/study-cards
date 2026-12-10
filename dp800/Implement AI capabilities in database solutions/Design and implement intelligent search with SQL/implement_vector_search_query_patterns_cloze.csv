@@ -1,0 +1,11 @@
+#separator:Comma
+#html:true
+#guid column:1
+#notetype:Cloze
+#tags:dp800 implement_vector_search_query_patterns
+#columns:guid,Text,Back Extra
+"D$f]pV,5iN","<div style=""text-align: left;"">For nonzero vectors pointing in the same direction, cosine distance is {{c1::zero}}.</div>","<div style=""text-align: left;"">For nonzero vectors pointing in the same direction, cosine distance is zero.<br>Their magnitudes can differ.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-distance-transact-sql?view=sql-server-ver17"">Review source</a></div>"
+"hM(1_W=CK-","<div style=""text-align: left;"">Opposing nonzero vector directions have cosine distance {{c1::two}}.</div>","<div style=""text-align: left;"">Opposing nonzero vector directions have cosine distance two.<br>Cosine distance is not cosine similarity.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-distance-transact-sql?view=sql-server-ver17"">Review source</a></div>"
+"j[ei;2$eue","<div style=""text-align: left;"">VECTOR_DISTANCE performs exact calculations {{c1::even when a vector index exists}}.</div>","<div style=""text-align: left;"">VECTOR_DISTANCE performs exact calculations even when a vector index exists.<br>Use VECTOR_SEARCH for an index-capable retrieval path.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-distance-transact-sql?view=sql-server-ver17"">Review source</a></div>"
+"y|5I)xE]~Q","<div style=""text-align: left;"">If VECTOR_NORMALIZE receives NULL, it returns {{c1::NULL}}.</div>","<div style=""text-align: left;"">If VECTOR_NORMALIZE receives NULL, it returns NULL.<br>Validate source vectors before applying retrieval logic.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-normalize-transact-sql?view=sql-server-ver17"">Review source</a></div>"
+"jCA^r2_q6:","<div style=""text-align: left;"">VECTOR_SEARCH cannot be used inside {{c1::a view definition}}.</div>","<div style=""text-align: left;"">VECTOR_SEARCH cannot be used inside a view definition.<br>Use an appropriate query or procedure instead.<br><a href=""https://learn.microsoft.com/en-us/sql/t-sql/functions/vector-search-transact-sql?view=sql-server-ver17"">Review source</a></div>"
