@@ -26,6 +26,8 @@ Create accurate Anki cards for the topic and learning goal that the user provide
 - Use one `c1` deletion per note by default so that one note creates one card. Different deletion numbers create separate cards. Use them only when the requested number of cards accounts for that behavior.
 - For question-and-answer cards, make the Front a clear question with enough context for one answer. Use one main learning objective per card.
 - Give a precise Answer. Explain why it is correct and add a useful example, limitation, or common mistake when appropriate.
+- If a question lists choices, explain why each incorrect choice fails to meet the stated requirements. If a question asks the learner to choose a SQL Server feature or option without listing choices, contrast the answer with the closest alternatives on the back.
+- State the requirement that makes the answer fit. Explain what each relevant alternative does and which requirement it misses. Do not call a valid feature wrong in every situation or add unrelated alternatives.
 - Match the card type to the subject. Use scenarios, interpretation, calculations, code, images described in text, or direct recall when they suit the learning goal.
 - Adjust the difficulty to the user's request. Basic recall is appropriate for a beginner or when foundational facts must be memorized.
 - Use practical examples when they fit the topic. Do not require code or a scenario for subjects that do not need them.
@@ -72,10 +74,12 @@ Create accurate Anki cards for the topic and learning goal that the user provide
 "Plants use {{c1::carbon dioxide}} and water to make glucose through photosynthesis.","Light supplies energy for this process."
 ```
 
+For example, ask which SQL Server Audit setting rejects actions that generate audited events when the audit target cannot accept writes, while letting other actions run. The answer is `ON_FAILURE = FAIL_OPERATION`. The explanation contrasts it with `CONTINUE`, which lets audited actions proceed without recording them, and `SHUTDOWN`, which stops the entire instance.
+
 ## Before finishing
 
 1. Make sure that each card matches the requested topic, audience, and difficulty.
-2. Make sure that each answer follows from the question and its stated assumptions.
+2. Make sure that each answer follows from the question and its stated assumptions. For questions that ask learners to choose among options, make sure that the back explains why the alternatives do not fit.
 3. Check new cards for duplicate questions and concepts in the target deck.
 4. Parse the file as UTF-8 CSV after skipping the Anki headers. Check the requested number of new cards, field count, populated fields, unique first-field values, and valid quoting. For Cloze notes, check the deletion syntax and the number of cards implied by the distinct deletion numbers.
 5. When updating a deck, make sure that its existing records and metadata remain intact.
