@@ -14,11 +14,18 @@ Parse Anki metadata and records with a CSV parser.
 Reject malformed records, duplicate source identities, missing required fields, and incomplete reads.
 Use the declared `#guid column` rather than assuming that the first column always contains a GUID.
 Use the topic tag from `#tags`, not an inferred filename tag.
-Resolve the target deck and exact note type with the user or existing trusted transfer information.
+Use the CSV's immediate containing folder name as the target deck.
+Preserve its spaces and wording rather than converting it to a tag or filename style.
+Do not prepend ancestor folders or construct a `::` deck hierarchy.
+For example, `design_implement_constraints_cloze.csv` maps to the deck `Design and implement database objects with SQL`.
+Resolve the folder-derived deck name with `list_decks` and discover the exact note type.
+Basic and Cloze CSVs in the same folder share that deck.
+If metadata or a saved mapping names another deck, ask before changing destinations or moving existing cards.
 Preserve source metadata, GUIDs, HTML, and cloze syntax.
 
 Define each managed scope by topic tag, deck selection, and note type.
 Make deck selection explicit, including whether it includes subdecks.
+Exclude subdecks by default for the folder-derived deck.
 Make sure that the topic tag belongs to this source group before treating unmatched notes as removable.
 If unrelated notes share that scope, ask for a narrower ownership rule.
 Do not add an ownership field or change model schemas to solve this problem.
@@ -101,7 +108,7 @@ For example, search the selected deck and topic:
 
 ```json
 {
-  "query": "deck:\"DP800::Tables\" tag:design_implement_tables",
+  "query": "deck:\"Design and implement database objects with SQL\" tag:design_implement_constraints",
   "limit": 500,
   "offset": 0
 }

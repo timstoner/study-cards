@@ -28,6 +28,14 @@ Do not assume that Anki uses the default English note type names.
 Use `model_templates` when field visibility affects the transfer.
 
 Before writing, establish the source, destination, deck, note type, and duplicate policy.
+For repository CSVs, use the immediate containing folder's name as the Anki deck name.
+Preserve the folder name's spaces and wording.
+Do not use the CSV filename, topic tag, exam-area folder, or a constructed `::` hierarchy as the deck name.
+For example, `design_implement_constraints_cloze.csv` belongs to the deck `Design and implement database objects with SQL`.
+Its containing folder is `Design and implement database objects with SQL`.
+Basic and Cloze CSVs in that folder use the same deck.
+Resolve this folder-derived name against `list_decks`.
+If metadata or a saved mapping specifies another deck, ask before changing the destination or moving existing cards.
 If missing details affect the destination or existing notes, ask the user.
 Quote deck names with spaces in Anki search expressions.
 Use the spelling returned by the server.
@@ -64,11 +72,11 @@ Batch creation supports partial success, even though it uses native batch undo.
 `update_notes` also supports partial success.
 Only the supplied fields change.
 
-Example arguments for `add_notes`, after the user selects the deck and note type:
+Example arguments for `add_notes`, after resolving the containing folder's deck and the note type:
 
 ```json
 {
-  "deck_name": "DP800::Tables",
+  "deck_name": "Design and implement database objects with SQL",
   "model_name": "Basic",
   "allow_duplicate": false,
   "tags": ["design_implement_tables"],
@@ -99,6 +107,7 @@ Treat `#columns` as mapping information, not a command to create model fields.
 
 Preserve `#separator`, `#html`, `#guid column`, `#notetype`, `#tags`, and `#columns`.
 Honor deck, note type, and tag columns when present.
+For repository CSVs, resolve conflicting deck metadata against the containing-folder rule before writing.
 Exclude special metadata columns from the note `fields` object.
 Combine shared tags with per-record tags as arrays of tag names.
 Group creation batches by deck and note type.
@@ -156,6 +165,8 @@ This differs from ordinary import and from AnkiWeb synchronization.
 Read [the CSV mirror workflow](./references/csv-mirror.md) before any CSV-to-deck sync.
 
 Use the topic tag, target deck, and note type to establish the managed scope.
+Derive the target deck from the CSV's immediate containing folder.
+Exclude subdecks from the managed scope unless the user explicitly includes them.
 Compare stable IDs and complete contents, not counts alone.
 Basic and Cloze files can share a topic tag.
 Reconcile their separate note types and cross-reference the combined topic count.
@@ -187,7 +198,7 @@ If the collection changes during export, reconcile the IDs before declaring comp
 Example arguments for `find_notes`:
 
 ```json
-{"query": "deck:\"DP800::Tables\"", "limit": 500, "offset": 0}
+{"query": "deck:\"Design and implement database objects with SQL\"", "limit": 500, "offset": 0}
 ```
 
 Pass the returned `noteIds`, not `noteLabels`, to `notes_info`:
