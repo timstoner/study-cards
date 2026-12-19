@@ -68,7 +68,7 @@ See [Dynamic data masking](https://learn.microsoft.com/en-us/sql/relational-data
 
 For tenant isolation, bind a schema-bound inline table-valued predicate function to a security policy. Use filter and block predicates where the application must restrict reads and writes. If the predicate uses `SESSION_CONTEXT`, the trusted application must set and protect the tenant context. Do not let an untrusted caller choose another tenant's identity.
 
-The next example assumes that the schema, table, column, user, and role exist:
+The next example assumes that the schema, table, column, and user exist. It creates the `OrderReaders` role:
 
 ```sql
 CREATE ROLE OrderReaders;
@@ -179,7 +179,9 @@ FROM sys.dm_exec_requests
 WHERE blocking_session_id <> 0;
 ```
 
-Find the head blocker and the transaction that holds its locks. Keep transactions short, index access paths, and access objects in a consistent order. Capture a deadlock graph with Extended Events. Retry error `1205` at the transaction boundary with a bounded delay, when the operation is safe to retry. Do not terminate a session without assessing rollback and business impact. See [Deadlocks guide](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide).
+This query lists blocked requests, not every head blocker. A negative blocking-session ID has a special meaning, not a session ID. Follow positive IDs to find the head blocker and its open transaction.
+
+Keep transactions short, index access paths, and access objects in a consistent order. Capture a deadlock graph with Extended Events. Retry error `1205` at the transaction boundary with a bounded delay, when the operation is safe to retry. Do not terminate a session without assessing rollback and business impact. See [Deadlocks guide](https://learn.microsoft.com/en-us/sql/relational-databases/sql-server-deadlocks-guide).
 
 ## SQL database projects and CI/CD
 
@@ -199,6 +201,8 @@ A database project declares the desired schema. A build produces a `.dacpac`, a 
 
 Make reference-data scripts safe to run again. Test them with existing and missing data. Review deletes, constraints, and locking before deployment. Use SQLCMD `:r` includes in a predeployment or post-deployment script to combine related files.
 
+The deployment plan is calculated before the predeployment script runs. Schema changes in that script can invalidate the plan. See [Predeployment and post-deployment scripts](https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/concepts/pre-post-deployment-scripts?view=sql-server-ver17).
+
 | Pipeline stage | Action |
 | --- | --- |
 | Source control | Use a feature branch, pull request, and review. Resolve conflicts in object definitions. |
@@ -209,6 +213,10 @@ Make reference-data scripts safe to run again. Test them with existing and missi
 | Observe | Run smoke tests and monitor the deployment. Prepare a recovery plan because a schema rollback can lose data. |
 
 See [SQL database projects](https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/sql-database-projects) and [SqlPackage](https://learn.microsoft.com/en-us/sql/tools/sqlpackage/sqlpackage).
+
+SDK-style SQL projects that contain SQLCLR objects require .NET Framework for the build. The cross-platform .NET build guidance does not apply to those projects. See [Original projects and SDK-style projects](https://learn.microsoft.com/en-us/sql/tools/sql-database-projects/sql-database-projects?view=sql-server-ver17#original-projects-vs-sdk-style-projects).
+
+Azure sign-in does not grant SQL database permissions. Grant the deployment identity the required database permissions separately.
 
 ## Azure integration
 
@@ -226,9 +234,11 @@ Data API builder (DAB) exposes selected database objects as APIs. A configuratio
 | REST | Resource paths and HTTP methods. |
 | GraphQL | Client-selected fields and configured relationships. |
 | MCP | A protocol that exposes configured tools to compatible AI clients. Availability depends on DAB version. |
-| Hosting | Choose Azure Container Apps, App Service, or Static Web Apps according to deployment needs. |
+| Hosting | Host DAB in Azure Container Apps or App Service. |
 
 Use environment variables for connection strings. Configure authentication and entity permissions separately. Restrict fields, actions, origins, and network access. Do not use anonymous access for sensitive data. Caching can return stale data until its configured lifetime expires.
+
+Static Web Apps Database Connections retired November 30, 2025. Do not use that retired feature to host a new DAB integration. See [Static Web Apps database connections](https://learn.microsoft.com/en-us/azure/static-web-apps/database-overview).
 
 ### Change capture
 
@@ -236,7 +246,7 @@ Use environment variables for connection strings. Configure authentication and e
 | --- | --- | --- | --- |
 | Change Data Capture (CDC) | Change records and column values in change tables. | Historical changes and downstream synchronization. | Retention and supported features vary by platform. |
 | Change Tracking | Keys and change metadata, not historical row values. | Lightweight synchronization and Azure Functions SQL triggers. | Poll and read current data before retention removes metadata. |
-| Change Event Streaming (CES) | Change events sent to Event Hubs or Fabric Eventstream. | Near-real-time downstream processing. | Preview feature with platform differences. |
+| Change Event Streaming (CES) | Change events sent to Event Hubs or Fabric Eventstream. | Near-real-time downstream processing. | Preview feature. Cannot coexist with CDC in the same database. |
 
 The Azure Functions SQL trigger polls Change Tracking and can combine multiple changes to one row. It is not a full event history. CDC is also retention-limited and is not a substitute for a complete audit policy.
 
@@ -257,7 +267,9 @@ EXEC sys.sp_cdc_enable_table
 
 The CDC example does not restrict change-table access with a gating role. Choose a role and permissions that fit the application.
 
-For CES, use the current `change_event_stream` procedures in the product documentation. The older `event_stream` procedures are deprecated. See [Azure SQL trigger](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql-trigger) and [Change event streaming](https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/change-event-streaming/overview).
+For CES, use the current `change_event_stream` procedures in the product documentation. The older `event_stream` procedures are deprecated.
+
+The new objects require SQL Server 2025 CU8 or later on Windows. Azure SQL Managed Instance requires the SQL Server 2025 or Always-up-to-date update policy. Azure SQL Database and Fabric SQL database also support CES. Change Tracking can coexist with CES. See [Azure SQL trigger](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-azure-sql-trigger) and [Configure change event streaming](https://learn.microsoft.com/en-us/sql/relational-databases/track-changes/change-event-streaming/configure?view=sql-server-ver17).
 
 ### Monitoring
 
