@@ -1,6 +1,6 @@
 ---
 name: sql-server-card-generator
-description: 'Create or update simple SQL Server and T-SQL flashcards for Anki or study. Use for database design, query tuning, indexing, transactions, or DP-800 cards. Each card tests one concept and includes a verified HTTP(S) review link.'
+description: 'Create or update simple SQL Server and T-SQL flashcards for Anki or study, with topic-specific expert review. Use for database design, query tuning, indexing, transactions, administration, Azure SQL, or DP-800 cards. Each card tests one concept and includes a verified HTTP(S) review link.'
 license: Complete terms in LICENSE.txt
 ---
 
@@ -36,6 +36,37 @@ fetched Markdown files.
 
 If the user requests exam cards, consult the current official study guide.
 Cover only the requested objectives. Do not claim full exam coverage without evidence.
+
+## Subject matter expertise
+
+Use these repository agents for focused technical review when the requested
+cards need subject matter expertise:
+
+| Agent | Review scope |
+|-------|--------------|
+| `tsql-database-expert` | T-SQL syntax and results, schemas, constraints, indexes, query plans, transactions, and storage design |
+| `sql-server-dba` | Backup and restore, recovery models, security, high availability, operational performance, and Azure SQL platform differences |
+
+Read the matching agent definition under `.github\agents` before delegation.
+Delegate a bounded review to the matching agent when it is available.
+Handle simple facts directly when the supporting documentation is clear.
+Use both agents only when the topic needs both development and administration expertise.
+Do not send the same review to both agents.
+
+Give the reviewer the requested scope, product, version, draft cards, SQL examples,
+and supporting source links. Request corrections, missing qualifiers, and unsupported
+claims. Keep the review read-only. Do not authorize database execution, deck edits,
+or Anki changes.
+
+Use expert findings to correct the cards, not to expand the requested scope.
+Keep this skill's short-card rules, CSV conventions, and source-link requirements
+in control of the final output. Do not copy the agents' diagnostic reports into cards.
+Expert approval does not replace source evidence. Resolve disagreements against
+the applicable official documentation before saving the affected cards.
+
+If an agent is unavailable, report that limitation when expert review is needed.
+Review against official sources directly and do not claim that the agent reviewed the cards.
+If evidence remains insufficient, ask for an accessible source before completing those cards.
 
 ## Card rules
 
@@ -262,6 +293,8 @@ If clickable links require a template or HTML change, ask before changing it.
 1. Read the target deck and requested scope. Identify the SQL Server product and relevant version requirements.
 2. Select independent concepts. Exclude new cards that duplicate prompts or concepts in the target deck.
 3. Read authoritative sources. Write short cards with matching review links.
+   Apply the subject matter expertise guidance when technical review is needed.
+   Resolve review findings before saving the cards.
 4. Parse the saved UTF-8 CSV with a CSV reader after its metadata headers.
    Make sure that quoting, field counts, required content, and source URLs are valid.
    Make sure that each card tests one concept and that cloze syntax produces the requested card count.
