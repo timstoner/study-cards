@@ -29,6 +29,11 @@ note type, HTML mode, and metadata. Ask before changing its structure.
 If its fields lack `Source`, put the link in its existing explanation or back field.
 Do not overwrite another deck or revise existing cards without permission.
 
+Treat Markdown files fetched from Microsoft Learn as read-only reference material.
+Do not modify Markdown files when writing or updating cards. Put explanations
+and SQL examples in the card CSV. Only the reference fetcher updates the
+fetched Markdown files.
+
 If the user requests exam cards, consult the current official study guide.
 Cover only the requested objectives. Do not claim full exam coverage without evidence.
 

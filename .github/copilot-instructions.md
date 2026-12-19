@@ -2,36 +2,12 @@
 
 This repository stores Anki study decks and a PowerShell importer. It does not contain a compiled application or a test project.
 
-## Validation commands
-
-Run commands from the repository root in PowerShell.
-
-### Validate the importer script
-
-```powershell
-$script = Get-Content -LiteralPath '.\tools\Import-Dp800Anki.ps1' -Raw
-[scriptblock]::Create($script) | Out-Null
-```
-
-### Validate all Anki CSV files without importing
-
-```powershell
-.\tools\Import-Dp800Anki.ps1 -RootPath .\dp800 -WhatIf
-```
-
-The `-WhatIf` run parses the CSV metadata and records, checks field counts, groups notes, and skips AnkiConnect calls.
-
-There are no repository build, lint, or automated test commands. There is no single-test command because the repository has no test project. For a focused change, run the importer against the smallest directory that still preserves the expected three-level deck path.
-
 ## Repository architecture
 
 - `dp800\` contains DP-800 study material. Its first directory level is the exam area, its second level is the objective or topic, and its CSV files are Anki note sources.
 - `safe_agilist\` contains SAFe Agile study cards in simpler question-and-answer CSV files.
 - `.github\agents\` contains chat-mode instructions for Anki card generation and Microsoft study guidance.
 - `.github\skills\sql-server-card-generator\` contains the repository skill for SQL Server and T-SQL cards. Read it before creating or changing SQL study cards.
-- `tools\Import-Dp800Anki.ps1` reads CSV files recursively, groups them by deck, note type, and GUID behavior, writes temporary Anki import files, and sends imports to AnkiConnect.
-
-The importer derives the Anki deck name from the second path segment below `-RootPath`. Keep DP-800 files at least three path segments below the import root. The default root is `.\dp800`.
 
 ## Anki file conventions
 
