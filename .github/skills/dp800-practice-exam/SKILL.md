@@ -1,14 +1,15 @@
 ---
 name: dp800-practice-exam
-description: 'Create original Microsoft-style DP-800 practice questions, quizzes, and mock exams. Use for SQL AI Developer exam preparation, scenario questions, case studies, timed practice, grading, and study feedback.'
+description: 'Create original DP-800 multiple-choice mock exams and practice quizzes. Use for SQL AI Developer exam preparation, single-select and multi-select questions, case studies, timed practice, and grading.'
 license: Complete terms in LICENSE.txt
 ---
 
 # DP-800 practice exam
 
-Create original practice questions for Exam DP-800: Developing AI-Enabled
-Database Solutions. Use realistic scenarios that test decisions, not only
-definitions. The questions are unofficial and do not predict the real exam.
+Use this skill for mock exams and practice quizzes for Exam DP-800:
+Developing AI-Enabled Database Solutions. Use realistic scenarios that test
+decisions, not only definitions. The questions are unofficial and do not
+predict the real exam.
 
 ## Set the scope
 
@@ -17,6 +18,10 @@ definitions. The questions are unofficial and do not predict the real exam.
 - If the user asks for practice questions without a count, create five.
   If the user asks for a full mock exam without a count, create 40.
   If the user asks for a focused quiz, cover only the requested topics.
+- Use only questions with labeled choices in a mock exam. Mix single-select
+  questions (one answer) and multi-select questions (more than one answer).
+  Use the same formats for questions within a case study. Include other
+  formats only if the user requests them.
 - Default to a self-study set with a separate answer key. In an interactive
   quiz, wait for the response before giving feedback and the next question.
   In a mock exam, withhold the answer key until the user submits answers or
@@ -30,38 +35,51 @@ definitions. The questions are unofficial and do not predict the real exam.
 
 ## Ground the exam
 
-Read the current [DP-800 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-800)
-before creating questions. Record the guide's skills-effective date in the
-output. Map every question to a specific current objective.
-For a full mock exam, distribute questions across the current skill areas in
-proportion to their published ranges. State the actual counts and any rounding.
-Do not claim complete objective coverage from a small sample.
-
-Read a specific Microsoft Learn feature page for each answer. Make sure that
-the page supports the answer and any product, version, or preview limits.
-Include a direct source link in each answer explanation. Use repository study
-material for topic ideas, not as the sole authority for changing features.
-If the guide or a required feature page is unavailable, state what could not be
-checked. Do not label affected questions as current or verified.
+1. Read the [DP-800 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-800)
+   before writing questions. Use the outline in effect on the exam date.
+   If the user gives no exam date, use today's date. Record the outline's
+   effective date in the output. If the guide shows a future outline, look for
+   the applicable version in official sources. If no applicable version is
+   available, disclose the gap before using any other outline. Label any
+   agreed fallback with its actual effective date.
+2. Read [Microsoft exam duration and experience](https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience)
+   for public examples of multiple-choice questions, case studies, and review.
+   Use the [exam sandbox](https://aka.ms/examdemo) as an interface reference.
+   Use the [DP-800 Practice Assessment](https://aka.ms/DP800-PA) only as an
+   optional style reference. Do not assume its length, complexity, or mix of
+   formats matches the exam.
+3. Assign each question to one primary objective in the applicable outline.
+   For a full mock exam, choose question counts that fit the published ranges
+   and add up to the requested total. If rounding prevents that, report the
+   difference. State the actual counts by skill area without exposing
+   individual question mappings before submission.
+4. Read a specific Microsoft Learn feature page for each answer. Make sure
+   that it supports the answer for the stated product, version, and release
+   status. Prefer generally available features. Use preview features only
+   when relevant to the outline, and identify their status. If no source
+   supports an item, replace it or disclose the gap. Use repository study
+   material for topic ideas, not as the authority for product behavior.
 
 ## Write the questions
 
-- Write new questions in your own words. Do not reproduce protected exam
-  questions, dumps, or Microsoft practice assessment questions.
+- Write original scenarios, options, and explanations. Do not use live or
+  recalled exam items, unauthorized question collections, or copies or close
+  rewrites of Microsoft practice or sandbox items.
 - State the product, version, environment, requirements, and constraints when
   they affect the answer. Include enough SQL, schema, data, and ordering rules
   to make code or result questions unambiguous.
 - Prefer practical choices about design, security, performance, deployment,
   search, embeddings, and AI integration when they fit the requested scope.
   Use plausible wrong options that fail a stated requirement.
-- State the task and number of choices to select. For single-choice items,
-  provide one best answer. For multiple-choice items, state the exact number
-  of correct choices. For ordering or matching, state the expected response
-  format and whether each option can be reused.
-- Use a mix of single-choice and multiple-choice questions when appropriate.
-  Text-based ordering, matching, and shared-scenario case studies are also
-  useful. Label these as approximations of interface interactions.
-  Microsoft does not publish the exact formats for a specific exam.
+- Use `Select one answer.` or state the exact number, such as
+  `Select two answers.` For single-select items, provide one best answer.
+  For multi-select items, make the required set the only one that fits.
+- Test job decisions with constraints or evidence that affect the answer.
+  Use sources such as short SQL snippets, schemas, plans, or requirements.
+  Use wrong options that reflect realistic mistakes. Keep options similar
+  in length and detail. Vary the position of correct choices.
+- If the user requests ordering or matching, label it as a text simulation.
+  State the expected response format and whether each option can be reused.
 - Give each question a unique number. Keep shared case study facts visible for
   every related question. Do not reveal an answer in another question.
 - Review every option against the scenario. Remove ambiguity, unintended
@@ -70,11 +88,18 @@ checked. Do not label affected questions as current or verified.
 ## Deliver and grade
 
 For each question, show its number, scenario, task, and labeled options.
-For a self-study set, put the answer key after all questions. In that key,
-include the correct answer, the relevant objective, a short reason for the
-answer, reasons the other options fail, and a supporting source link.
+Before delivery, record the final key against the displayed question numbers
+and choice letters. For each item, include the correct choices, primary
+objective, reason for each choice, and a direct Microsoft Learn source link.
+For self-study, put the key after all questions. For a mock exam, keep it out
+of the question output. Do not include hints, explanations, or links that
+reveal answers before submission.
 
-Before a mock exam starts, state the number of questions and the scoring rules.
+Before a mock exam starts, state the question count, review and scoring rules,
+and response format, such as `1:B, 2:A,D, 3:skip`. If the user asks for timed
+practice, give a self-managed time target. If simulating official breaks,
+state that the timer continues and that previously viewed questions are no
+longer eligible for review. Explain that chat cannot enforce either rule.
 Default to one point per question, awarded only for a complete correct answer.
 For multi-select items, require the exact set with no extra selections.
 For ordering and matching, require the complete correct sequence or mapping.
@@ -84,7 +109,7 @@ the exam and apply that rule consistently.
 
 When the user submits answers, grade every submitted response against the
 original key. Mark omitted answers as unanswered. Report earned and possible
-practice points, the percentage, and results by objective for attempted areas.
+practice points, the percentage, and results by objective for assessed areas.
 Show the correct answer, explanation, and source for each missed or unanswered
 question. Suggest study priorities based on those results. Do not infer readiness
 or a pass or fail result from the practice score. Microsoft uses scaled scores,
@@ -93,6 +118,7 @@ and 700 on its scale does not necessarily mean 70 percent correct.
 ## Gotchas
 
 - Do not imply Microsoft authored, approved, or disclosed these questions.
+- Use this skill for practice only. Do not assist during a live exam.
 - Do not promise specific exam question types, question counts, case studies,
   labs, timing, or topic distribution. Exam experiences can change.
 - A proposed timer is a practice target, not an enforced exam clock. Use the
@@ -106,5 +132,7 @@ and 700 on its scale does not necessarily mean 70 percent correct.
 - [DP-800 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-800)
 - [Microsoft exam duration and experience](https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience)
 - [Microsoft exam scoring](https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports)
+- [Microsoft Certification Exam Candidate Agreement](https://learn.microsoft.com/en-us/credentials/support/certification-exam-candidate-agreement)
 - [Microsoft practice assessments](https://learn.microsoft.com/en-us/credentials/certifications/practice-assessments-for-microsoft-certifications)
+- [DP-800 Practice Assessment](https://aka.ms/DP800-PA)
 - [Microsoft exam sandbox](https://aka.ms/examdemo)
