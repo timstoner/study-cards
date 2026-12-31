@@ -13,6 +13,9 @@ identity, not the identity of the API caller.
 This is a sample, not a production security design. Review the table,
 columns, network access, and assigned users before deployment.
 
+For pull request checks and automatic deployment of the SQL project and DAB
+package, see [AdventureWorks2025 GitHub deployment](adventureworks2025-github-deployment.md).
+
 ## How the pieces fit together
 
 ```text

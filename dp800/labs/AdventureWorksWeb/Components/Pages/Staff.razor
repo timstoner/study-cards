@@ -1,0 +1,78 @@
+@page "/staff"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@inject StoreDatabase Db
+<PageTitle>Staff counter | AdventureWorks</PageTitle>
+<div class="counter-title"><h1>Staff counter</h1>
+    <form method="post" action="/operator/logout"><AntiforgeryToken /><input type="hidden" name="action" value="logout" /><button>Sign out</button></form>
+</div>
+@if (!string.IsNullOrEmpty(Notice)) { <p class="notice" role="status">@Notice</p> }
+@if (ProductId <= 0)
+{
+    <p>Find a product to enter an order or correct a stock count.</p>
+    <CatalogList />
+}
+else if (item is null)
+{
+    <p>This product is no longer in the catalog. <a href="/staff">Choose another product</a>.</p>
+}
+else
+{
+    <a href="/staff">Choose another product</a>
+    <h2>@item.Name</h2><p>@item.Sku / @item.Price.ToString("C", CultureInfo.GetCultureInfo("en-US")) per unit</p>
+    <div class="counter">
+        <section><h2>Sales order</h2>
+        @if (!bins.Any(b => b.Quantity > 0))
+        {
+            <p>No location has stock for this product.</p>
+        }
+        else
+        {
+            <form method="post" action="/operator/sale" class="panel">
+                <AntiforgeryToken />
+                <input type="hidden" name="product" value="@ProductId" />
+                <input type="hidden" name="ticket" value="@ticket" />
+                <label>Customer account<input name="account" maxlength="20" required placeholder="AW00011000" /></label>
+                <label>Ship from<select name="location">@foreach (var b in bins.Where(b => b.Quantity > 0)) { <option value="@b.Id">@b.Name (@b.Quantity available)</option> }</select></label>
+                <label>Shipping method<select name="shipping">@foreach (var m in methods) { <option value="@m.Id">@m.Name</option> }</select></label>
+                <label>Units<input name="quantity" type="number" min="1" max="32767" required value="1" /></label>
+                <p>This lab order uses the customer's first saved address for billing and shipping. No tax, freight, or payment is collected.</p>
+                <button>Place sales order</button>
+            </form>
+        }
+        </section>
+        <section><h2>Inventory by location</h2>
+        @if (bins.Count == 0) { <p>No stock locations are assigned.</p> }
+        @foreach (var b in bins)
+        {
+            <form class="panel" method="post" action="/operator/count">
+                <AntiforgeryToken />
+                <h3>@b.Name</h3><span>Shelf @b.Shelf / Bin @b.Bin</span>
+                <input type="hidden" name="product" value="@ProductId" />
+                <input type="hidden" name="location" value="@b.Id" />
+                <input type="hidden" name="original" value="@b.Quantity" />
+                <label>Stock count<input name="quantity" type="number" min="0" max="32767" value="@b.Quantity" required /></label>
+                <button>Save stock count</button>
+            </form>
+        }
+        </section>
+    </div>
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "product")] private int ProductId { get; set; }
+    [SupplyParameterFromQuery] private string? Notice { get; set; }
+    private Product? item;
+    private List<StockBin> bins = [];
+    private List<ShipMethod> methods = [];
+    private readonly Guid ticket = Guid.NewGuid();
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (ProductId <= 0) return;
+        var products = await Db.Catalog("", 1, ProductId);
+        item = products.SingleOrDefault();
+        if (item is null) return;
+        bins = await Db.Bins(ProductId);
+        methods = await Db.Methods();
+    }
+}

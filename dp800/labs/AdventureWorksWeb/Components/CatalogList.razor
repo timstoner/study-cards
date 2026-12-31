@@ -1,0 +1,64 @@
+@inject StoreDatabase Db
+@inject ILogger<CatalogList> Log
+@inject NavigationManager Nav
+
+<form class="search" method="get" action="@Path">
+    <label>Find a product<input type="search" name="q" value="@Q" maxlength="100" placeholder="Product name, number, or category" /></label>
+    <button>Search</button>
+</form>
+@if (failed)
+{
+    <p role="alert">The catalog is unavailable. Check the database connection, then reload this page.</p>
+}
+else if (items.Count == 0)
+{
+    <p>No products found. <a href="@Path">View the full catalog</a>.</p>
+}
+else
+{
+    <div class="catalog">
+        @foreach (var item in items.Take(12))
+        {
+            <FluentCard Class="product">
+                <div class="product-meta"><span>@item.Category</span><span>@item.Sku</span></div>
+                @if (item.Photo is not null)
+                {
+                    <img alt="" src="@item.Photo" width="80" height="60" />
+                }
+                <h2>@item.Name</h2>
+                <div class="numbers"><strong>@item.Price.ToString("C", CultureInfo.GetCultureInfo("en-US"))</strong>
+                    <span>@(item.Stock > 0 ? $"{item.Stock:N0} in stock" : "Out of stock")</span></div>
+                <a href="@($"/staff?product={item.Id}")">Open at staff counter</a>
+            </FluentCard>
+        }
+    </div>
+}
+<nav class="pager" aria-label="Catalog pages">
+    @if (Current > 1) { <a href="@PageUrl(Current - 1)">Previous</a> }
+    @if (items.Count > 0) { <span>Page @Current</span> }
+    @if (items.Count > 12) { <a href="@PageUrl(Current + 1)">Next</a> }
+</nav>
+
+@code {
+    [SupplyParameterFromQuery] private string? Q { get; set; }
+    [SupplyParameterFromQuery] private int? Page { get; set; }
+    private int Current => Math.Max(1, Page ?? 1);
+    private string Path => new Uri(Nav.Uri).AbsolutePath;
+    private List<Product> items = [];
+    private bool failed;
+    private string PageUrl(int page) => $"{Path}?q={Uri.EscapeDataString(Q ?? "")}&page={page}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        try
+        {
+            failed = false;
+            items = await Db.Catalog(Q?.Trim() ?? "", Current);
+        }
+        catch (Exception ex) when (ex is SqlException or InvalidOperationException or ArgumentException)
+        {
+            Log.LogError(ex, "Catalog query failed");
+            failed = true;
+        }
+    }
+}

@@ -1,0 +1,21 @@
+@page "/login"
+@using Microsoft.AspNetCore.WebUtilities
+<PageTitle>Operator sign-in | AdventureWorks</PageTitle>
+<h1>Staff sign-in</h1>
+<p>Sign in to enter sales orders or update inventory.</p>
+@if (Failed) { <p role="alert">Sign-in failed. Check the operator password and try again.</p> }
+<form method="post" action="/operator/login" class="panel">
+    <AntiforgeryToken />
+    <input type="hidden" name="product" value="@Selected" />
+    <label>Operator password<input type="password" name="password" maxlength="512" required autocomplete="current-password" /></label>
+    <button>Sign in</button>
+</form>
+
+@code {
+    [SupplyParameterFromQuery] private bool Failed { get; set; }
+    [SupplyParameterFromQuery] private int Product { get; set; }
+    [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }
+    private int Selected => ReturnUrl?.StartsWith("/staff?", StringComparison.Ordinal) == true &&
+        QueryHelpers.ParseQuery(ReturnUrl[6..]).TryGetValue("product", out var value) &&
+        int.TryParse(value, out var id) ? id : Product;
+}
