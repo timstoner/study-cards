@@ -1,0 +1,68 @@
+@page "/staff/orders/{Number}"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@inject StoreDatabase Db
+@inject ILogger<SavedOrder> Log
+
+<PageTitle>Order detail | AdventureWorks</PageTitle>
+<a href="/staff/orders">Back to order search</a>
+@if (failed)
+{
+    <h1>Order unavailable</h1>
+    <p role="alert">Reload this page to try again.</p>
+}
+else if (order is null)
+{
+    <h1>Order not found</h1>
+    <p>No order matches that number.</p>
+}
+else
+{
+    <h1>Order @order.Summary.Number</h1>
+    <p>@order.Summary.Date.ToString("yyyy-MM-dd") · @order.Summary.StatusName · Customer account @order.Summary.Account</p>
+    <div class="counter">
+        <section><h2>Billing address</h2><p>@order.BillingAddress</p></section>
+        <section><h2>Shipping address</h2><p>@order.ShippingAddress</p><p>Shipping method: @order.ShippingMethod</p></section>
+    </div>
+    <h2>Order lines</h2>
+    <div class="order-table" tabindex="0" role="region" aria-label="Order lines">
+        <table>
+            <thead><tr><th>Product number</th><th>Quantity</th><th>Saved unit price</th><th>Discount</th><th>Line total</th></tr></thead>
+            <tbody>
+                @foreach (var line in order.Lines)
+                {
+                    <tr><td>@line.ProductNumber</td><td>@line.Quantity</td><td>@Money(line.UnitPrice)</td>
+                        <td>@line.Discount.ToString("0.##%", CultureInfo.InvariantCulture)</td><td>@Money(line.LineTotal)</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <h2>Order totals</h2>
+    <dl class="order-totals">
+        <dt>Subtotal</dt><dd>@Money(order.SubTotal)</dd>
+        <dt>Tax</dt><dd>@Money(order.Tax)</dd>
+        <dt>Freight</dt><dd>@Money(order.Freight)</dd>
+        <dt>Total due</dt><dd><strong>@Money(order.Summary.TotalDue)</strong></dd>
+    </dl>
+}
+
+@code {
+    /// <summary>The full sales order number from the staff detail route.</summary>
+    [Parameter] public string Number { get; set; } = "";
+    private OrderDetail? order;
+    private bool failed;
+    private static string Money(decimal value) => value.ToString("$#,0.00########", CultureInfo.InvariantCulture);
+
+    protected override async Task OnParametersSetAsync()
+    {
+        failed = false;
+        try
+        {
+            order = await Db.Order(Number);
+        }
+        catch (Exception ex) when (ex is SqlException or InvalidOperationException or ArgumentException)
+        {
+            Log.LogError("Could not load saved order.");
+            failed = true;
+        }
+    }
+}

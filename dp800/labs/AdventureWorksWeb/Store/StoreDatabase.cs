@@ -9,7 +9,7 @@ internal sealed record ShipMethod(int Id, string Name);
 internal sealed record StockChange(int Product, short Location, short Original, short Quantity);
 internal sealed record Sale(int Product, short Location, short Quantity, string Account, int Shipping, Guid Ticket);
 
-internal sealed class StoreDatabase(IConfiguration config)
+internal sealed partial class StoreDatabase(IConfiguration config)
 {
     private const string Sellable = """
         p.FinishedGoodsFlag=1 AND p.ListPrice>0 AND p.SellStartDate<=GETDATE()

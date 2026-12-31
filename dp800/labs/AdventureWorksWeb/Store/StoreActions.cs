@@ -55,7 +55,7 @@ internal static class StoreActions
         try
         {
             var id = await db.Place(sale);
-            return Back(sale.Product, $"Order SO{id} saved. Stock updated.");
+            return Results.LocalRedirect($"/staff?product={sale.Product}&saved={id}");
         }
         catch (SqlException ex) when (ex.Number is 50001 or 50002 or 50003 or 2601 or 2627)
         {

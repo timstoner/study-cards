@@ -27,6 +27,11 @@ header a { color: white; }
 .numbers { margin: auto 0 .75rem; }
 .numbers strong { font-size: 1.2rem; }
 .pager { margin-top: 1.5rem; }
+.order-table { overflow-x: auto; }
+.order-table table { width: 100%; border-collapse: collapse; background: white; font-variant-numeric: tabular-nums; }
+.order-table th, .order-table td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid #bfd0d9; }
+.order-totals { display: grid; grid-template-columns: auto auto; gap: .35rem 2rem; width: fit-content; }
+.order-totals dd { text-align: right; margin: 0; font-variant-numeric: tabular-nums; }
 .counter-title { justify-content: space-between; }
 .counter { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .panel { display: grid; gap: .85rem; max-width: 36rem; background: white; padding: 1.25rem; border: 1px solid #bfd0d9; margin: 1rem 0; }

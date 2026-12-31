@@ -5,6 +5,11 @@
 <div class="counter-title"><h1>Staff counter</h1>
     <form method="post" action="/operator/logout"><AntiforgeryToken /><input type="hidden" name="action" value="logout" /><button>Sign out</button></form>
 </div>
+<nav aria-label="Staff tools"><a href="/staff/orders">Orders</a></nav>
+@if (Saved > 0)
+{
+    <p class="notice" role="status">Order <a href="@($"/staff/orders/SO{Saved}")">@($"SO{Saved}")</a> saved. Stock updated.</p>
+}
 @if (!string.IsNullOrEmpty(Notice)) { <p class="notice" role="status">@Notice</p> }
 @if (ProductId <= 0)
 {
@@ -61,6 +66,7 @@ else
 @code {
     [SupplyParameterFromQuery(Name = "product")] private int ProductId { get; set; }
     [SupplyParameterFromQuery] private string? Notice { get; set; }
+    [SupplyParameterFromQuery] private int? Saved { get; set; }
     private Product? item;
     private List<StockBin> bins = [];
     private List<ShipMethod> methods = [];

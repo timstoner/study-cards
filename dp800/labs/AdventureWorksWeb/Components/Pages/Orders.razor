@@ -1,0 +1,92 @@
+@page "/staff/orders"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+@inject StoreDatabase Db
+@inject NavigationManager Navigation
+@inject ILogger<Orders> Log
+
+<PageTitle>Orders | AdventureWorks</PageTitle>
+<a href="/staff">Staff counter</a>
+<h1>Orders</h1>
+<form class="search" method="get" action="/staff/orders">
+    <label>Order number<input name="number" maxlength="12" placeholder="SO43659" required /></label>
+    <button>Open order</button>
+</form>
+@if (invalidNumber)
+{
+    <p role="alert">Order not found. Enter the full order number, for example SO43659.</p>
+}
+<h2>Recent orders</h2>
+<form class="search" method="get" action="/staff/orders">
+    <label>Customer account<input name="account" maxlength="20" value="@Account" placeholder="AW00011000" /></label>
+    <button>Filter orders</button>
+    @if (!string.IsNullOrEmpty(Account)) { <a href="/staff/orders">Clear filter</a> }
+</form>
+@if (failed)
+{
+    <p role="alert">Orders are unavailable. Reload this page to try again.</p>
+}
+else if (!invalidNumber)
+{
+    @if (rows.Count == 0)
+    {
+        <p>No orders found on this page. <a href="/staff/orders">Show recent orders</a>.</p>
+    }
+    else
+    {
+        <div class="order-table" tabindex="0" role="region" aria-label="Recent orders">
+            <table>
+                <thead><tr><th>Order number</th><th>Date</th><th>Status</th><th>Account</th><th>Total due</th></tr></thead>
+                <tbody>
+                    @foreach (var row in rows.Take(StoreDatabase.OrdersPerPage))
+                    {
+                        <tr><td><a href="@($"/staff/orders/{row.Number}")">@row.Number</a></td>
+                            <td>@row.Date.ToString("yyyy-MM-dd")</td><td>@row.StatusName</td>
+                            <td>@row.Account</td><td>@row.TotalDue.ToString("$#,0.00##", CultureInfo.InvariantCulture)</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    <nav class="pager" aria-label="Order pages">
+        @if (Current > 1) { <a href="@PageUrl(Current - 1)">Previous</a> }
+        <span>Page @Current</span>
+        @if (rows.Count > StoreDatabase.OrdersPerPage) { <a href="@PageUrl(Current + 1)">Next</a> }
+    </nav>
+}
+
+@code {
+    [SupplyParameterFromQuery] private string? Number { get; set; }
+    [SupplyParameterFromQuery] private string? Account { get; set; }
+    [SupplyParameterFromQuery] private string? Page { get; set; }
+    private int Current => int.TryParse(Page, out var page) && page > 0 ? page : 1;
+    private List<OrderSummary> rows = [];
+    private bool failed;
+    private bool invalidNumber;
+    private string PageUrl(int page) => $"/staff/orders?account={Uri.EscapeDataString(Account ?? "")}&page={page}";
+
+    protected override async Task OnParametersSetAsync()
+    {
+        failed = invalidNumber = false;
+        if (Number is not null)
+        {
+            if (StoreDatabase.TryOrderId(Number.Trim(), out var id))
+            {
+                Navigation.NavigateTo($"/staff/orders/SO{id}");
+            }
+            else
+            {
+                invalidNumber = true;
+            }
+            return;
+        }
+        try
+        {
+            rows = await Db.Orders(Account, Current);
+        }
+        catch (Exception ex) when (ex is SqlException or InvalidOperationException or ArgumentException)
+        {
+            Log.LogError("Could not load recent orders.");
+            failed = true;
+        }
+    }
+}
